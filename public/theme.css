@@ -1,0 +1,74 @@
+/* TEMA CSL - Casa São Luiz Paleta oficial extraída da identidade visual. Edite APENAS este arquivo para mudar cores do sistema inteiro. */
+
+:root {
+  /* CORES DA MARCA */
+  --csl-blue:         #1e4a7a;   /* Azul CSL (cor principal) */
+  --csl-blue-deep:    #14314f;   /* Azul mais escuro - fundos */
+  --csl-blue-dark:    #0d1f33;   /* Azul quase preto - body */
+  --csl-wine:         #4a1929;   /* Vinho/bordô do brasão */
+  --csl-wine-light:   #6b2438;   /* Vinho mais claro */
+  --csl-gold:         #d4a84b;   /* Dourado do brasão */
+  --csl-gold-soft:    #e8c56e;   /* Dourado suave (hover) */
+  --csl-cream:        #f2ead7;   /* Bege claro (texto) */
+  --csl-sky:          #7ba3c9;   /* Azul claro (secundário) */
+
+  /* APLICAÇÃO: tons de fundo */
+  --bg:          var(--csl-blue-dark);
+  --surface:     #112843;        /* Painéis/cards */
+  --surface2:    #17324f;        /* Inputs / cards internos */
+  --border:      #24456a;
+  --border-act:  var(--csl-gold);
+
+  /* APLICAÇÃO: texto */
+  --text:        #eaf1fa;
+  --muted:       #8ba7c4;
+  --dim:         #b8cde0;
+
+  /* APLICAÇÃO: destaques */
+  --accent:      var(--csl-gold);
+  --accent-dim:  rgba(212, 168, 75, .15);
+  --accent-text: #1a1206;        /* Texto sobre botão dourado */
+
+  /* APLICAÇÃO: estado */
+  --success:     #4ade80;
+  --success-dim: rgba(74, 222, 128, .12);
+  --danger:      #ff6b7a;
+  --danger-dim:  rgba(255, 107, 122, .12);
+  --warning:     var(--csl-gold-soft);
+
+  /* TIPOGRAFIA */
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+
+  /* FORMAS */
+  --r:      6px;
+  --shadow: 0 4px 28px rgba(0, 0, 0, .55);
+  --shadow-lg: 0 12px 48px rgba(0, 0, 0, .65);
+
+  /* ATIVO DE FUNDO */
+  --bg-image: url('/bg-csl.jpg');
+}
+
+/* FUNDO COMUM A TODAS AS PÁGINAS */
+body.csl-bg {
+  background-color: var(--csl-blue-dark);
+  background-image:
+    linear-gradient(rgba(13, 31, 51, .88), rgba(13, 31, 51, .94)),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Variante: tela de login - overlay mais suave pra foto aparecer mais */
+body.csl-bg-login {
+  background-color: var(--csl-blue-dark);
+  background-image:
+    linear-gradient(rgba(13, 31, 51, .72), rgba(20, 49, 79, .82)),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}

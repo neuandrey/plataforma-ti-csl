@@ -1,0 +1,49 @@
+# Ambiente, chaves privadas e certificados
+.env
+.env.*
+!.env.example
+chave/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Instaladores locais e binarios
+public/*.exe
+public/*.msi
+public/instalar-agente.bat
+public/instalar-rustdesk.bat
+public/instalar-certificado.bat
+public/CSL_Instalador_Remoto.zip
+instalar-certificado.bat
+deploy-tailscale.bat
+
+# Rascunhos e arquivos auxiliares locais
+generate_pdf.js
+migrate-tasks-to-postgres.js
+pegar-grupo.js
+test_agent_exec.js
+test_agent_exec.ps1
+public/apresentacao.html
+public/linkedin_showcase.html
+public/preview-logos.html
+Estrutura_Plataforma_TI_CSL.pdf
+
+# Dados locais, backups, logs e uploads
+backups/
+logs/
+public/uploads/
+sessions.json
+users.json
+tasks.json
+tasks_*.json
+meta.json
+*.sql.gz
+*.json.gz
+
+# Dependencias e sistema operacional
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db

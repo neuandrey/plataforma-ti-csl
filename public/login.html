@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TI.Csl — Chamados · Login</title>
+  <link rel="icon" type="image/png" href="/logo-csl.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:var(--sans);color:var(--text);
+      min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:1.5rem;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 80% 60% at 50% 50%,transparent 0%,rgba(13,31,51,.55) 100%);
+    }
+
+    .login-card{
+      position:relative;z-index:1;background:rgba(17,40,67,.92);
+      border:1px solid var(--border);backdrop-filter:blur(8px);
+      border-radius:10px;padding:2.5rem 2rem 2rem;width:100%;max-width:400px;
+      box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    .login-card::before{
+      content:'';position:absolute;top:-1px;left:15%;right:15%;
+      height:3px;background:linear-gradient(90deg,transparent,var(--csl-gold),transparent);
+      border-radius:0 0 3px 3px;
+    }
+
+    /* CABEÇALHO COM LOGO */
+    .login-header{margin-bottom:1.8rem;text-align:center}
+    .brand-logo{
+      display:block;margin:0 auto .9rem;height:52px;width:auto;
+      filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));
+    }
+    .brand-tag{
+      font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.22em;
+      text-transform:uppercase;color:var(--csl-gold);margin-bottom:.3rem;
+    }
+    .brand-tag span{color:var(--muted);font-weight:400}
+    .login-title{font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:.3rem}
+    .login-sub{font-size:.78rem;color:var(--muted)}
+
+    hr.divider{border:none;border-top:1px solid var(--border);margin:0 0 1.5rem}
+
+    .field{margin-bottom:1rem}
+    .field label{
+      display:block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;
+      letter-spacing:.1em;color:var(--csl-sky);margin-bottom:.4rem;
+    }
+    .field input{
+      width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+      color:var(--text);font-family:var(--sans);font-size:.92rem;padding:.7rem .9rem;
+      outline:none;transition:border-color .15s,box-shadow .15s;
+    }
+    .field input::placeholder{color:var(--muted)}
+    .field input:focus{border-color:var(--csl-gold);box-shadow:0 0 0 3px var(--accent-dim)}
+
+    .btn-login{
+      width:100%;margin-top:.6rem;
+      background:linear-gradient(180deg,var(--csl-gold-soft),var(--csl-gold));
+      color:var(--accent-text);
+      font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.1em;
+      text-transform:uppercase;border:none;border-radius:var(--r);padding:.8rem 1rem;
+      cursor:pointer;transition:filter .15s,transform .1s,box-shadow .15s;
+      display:flex;align-items:center;justify-content:center;gap:.5rem;
+      box-shadow:0 4px 14px rgba(212,168,75,.25);
+    }
+    .btn-login:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 6px 18px rgba(212,168,75,.35)}
+    .btn-login:active:not(:disabled){transform:scale(.98)}
+    .btn-login:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+    .error-box{
+      background:var(--danger-dim);border:1px solid rgba(255,107,122,.3);border-radius:var(--r);
+      padding:.65rem .9rem;margin-bottom:1rem;font-size:.8rem;color:var(--danger);
+      font-family:var(--mono);letter-spacing:.02em;display:none;animation:shake .3s ease;
+    }
+    .error-box.show{display:block}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+    .login-footer{
+      margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;gap:.5rem;
+    }
+    .footer-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{opacity:.8;box-shadow:0 0 0 4px rgba(74,222,128,0)}}
+    .footer-text{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
+
+    .copyright{
+      position:fixed;bottom:1rem;left:0;right:0;text-align:center;z-index:1;
+      font-family:var(--mono);font-size:.65rem;color:rgba(234,241,250,.4);letter-spacing:.12em;
+    }
+
+    .spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(26,18,6,.3);border-top-color:var(--accent-text);border-radius:50%;animation:spin .6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body class="csl-bg-login">
+
+<div class="login-card">
+  <div class="login-header">
+    <img src="/logo-csl.png" alt="Casa São Luiz" class="brand-logo" />
+    <div class="brand-tag">TI.CSL<span> / chamados</span></div>
+    <h1 class="login-title">Entrar no sistema</h1>
+    <p class="login-sub">Insira suas credenciais para continuar</p>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="error-box" id="error-box">✕ <span id="error-msg"></span></div>
+
+  <div class="field">
+    <label for="input-user">Usuário</label>
+    <input type="text" id="input-user" placeholder="Seu nome de usuário"
+      autocomplete="username" autocapitalize="none" spellcheck="false" />
+  </div>
+
+  <div class="field">
+    <label for="input-pass">Senha</label>
+    <input type="password" id="input-pass" placeholder="••••••••••"
+      autocomplete="current-password" />
+  </div>
+
+  <button class="btn-login" id="btn-login">
+    <span id="btn-label">Entrar</span>
+  </button>
+
+  <div style="margin-top:1.1rem;text-align:center">
+    <a href="/solicitar" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.72rem;color:var(--csl-gold-soft);text-decoration:none;border:1px dashed rgba(212,168,75,.4);padding:.5rem .9rem;border-radius:var(--r);background:rgba(212,168,75,.07);transition:all .15s">
+      🌐 Precisa abrir um chamado para a TI? Clique aqui
+    </a>
+  </div>
+
+  <div class="login-footer">
+    <div class="footer-dot"></div>
+    <span class="footer-text">SISTEMA INTERNO — ACESSO RESTRITO</span>
+  </div>
+</div>
+
+<div class="copyright">CASA SÃO LUIZ — DEPARTAMENTO DE TECNOLOGIA DA INFORMAÇÃO</div>
+
+<script>
+  const btnLogin  = document.getElementById("btn-login");
+  const btnLabel  = document.getElementById("btn-label");
+  const errorBox  = document.getElementById("error-box");
+  const errorMsg  = document.getElementById("error-msg");
+  const inputUser = document.getElementById("input-user");
+  const inputPass = document.getElementById("input-pass");
+
+  function showError(msg) {
+    errorMsg.textContent = msg;
+    errorBox.classList.remove("show");
+    void errorBox.offsetWidth;
+    errorBox.classList.add("show");
+  }
+
+  function setLoading(on) {
+    btnLogin.disabled  = on;
+    btnLabel.innerHTML = on ? '<span class="spinner"></span>' : "Entrar";
+  }
+
+  async function doLogin() {
+    const username = inputUser.value.trim();
+    const password = inputPass.value;
+    if (!username || !password) { showError("Preencha usuário e senha."); return; }
+
+    setLoading(true);
+    try {
+      const res  = await fetch("/login", {
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showError(data.error || "Erro ao autenticar.");
+        inputPass.value = "";
+        inputPass.focus();
+        return;
+      }
+      window.location.href = "/";
+    } catch {
+      showError("Erro de conexão. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  btnLogin.addEventListener("click", doLogin);
+  [inputUser, inputPass].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); }));
+  inputUser.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>TI.CSL — Central de Autoatendimento · Casa São Luiz</title>
+  <link rel="icon" type="image/png" href="/logos/brasao-branco.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/theme.css" />
+
+  <style>
+    /* DESIGN SYSTEM MODERNO & CONFORTÁVEL - TI CASA SÃO LUIZ */
+    :root {
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      
+      --csl-gold: #d4a84b;
+      --csl-gold-soft: #f3d489;
+      --csl-gold-glow: rgba(212, 168, 75, 0.28);
+      
+      --bg-dark: #070e17;
+      --bg-card: rgba(13, 27, 46, 0.86);
+      --bg-card-inner: rgba(18, 37, 63, 0.72);
+      --bg-input: rgba(15, 30, 52, 0.85);
+      
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 168, 75, 0.28);
+      --border-active: #d4a84b;
+      
+      --text-main: #f0f6fc;
+      --text-muted: #8ca2ba;
+      --text-dim: #b8cbe0;
+      
+      --accent-cyan: #38bdf8;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background-color: #070e17;
+      background-image: 
+        linear-gradient(180deg, rgba(7, 14, 23, 0.82) 0%, rgba(10, 22, 38, 0.90) 100%),
+        url('/bg-modern-portal.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.6rem 1rem 3.5rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .portal-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      animation: fadeInPortal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInPortal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CABEÇALHO ELEGANTE & LIMPO COM MARCA OFICIAL */
+    .portal-header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(14, 28, 48, 0.94), rgba(9, 18, 32, 0.92));
+      border: 1px solid rgba(212, 168, 75, 0.28);
+      border-radius: 20px;
+      padding: 1.25rem 1.6rem;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+      transition: transform 0.2s ease;
+    }
+
+    .brand-logo-img:hover {
+      transform: scale(1.02);
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(180deg, transparent, rgba(212, 168, 75, 0.45), transparent);
+    }
+
+    .brand-130-seal {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+      opacity: 0.94;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand-130-seal:hover {
+      opacity: 1;
+    }
+
+    .ti-badge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-left: 0.15rem;
+    }
+
+    .ti-dept-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--csl-gold-soft);
+      line-height: 1.1;
+    }
+
+    .status-live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7ee787;
+      background: rgba(46, 160, 67, 0.14);
+      border: 1px solid rgba(46, 160, 67, 0.35);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #34d399;
+      animation: livePulse 2s infinite ease-in-out;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px rgba(52, 211, 153, 0.8); }
+      50% { opacity: 0.5; transform: scale(0.85); box-shadow: 0 0 1px rgba(52, 211, 153, 0.2); }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: rgba(22, 45, 73, 0.7);
+      border: 1px solid rgba(123, 163, 201, 0.25);
+      padding: 0.58rem 1.05rem;
+      border-radius: 11px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--csl-gold);
+      color: #fff;
+      background: rgba(30, 74, 122, 0.9);
+      box-shadow: 0 4px 16px rgba(212, 168, 75, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .header-sub-banner {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .header-prompt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-prompt strong {
+      color: #fff;
+    }
+
+    /* BANNER DE COMUNICADO GERAL DA TI */
+    .announcement-banner {
+      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      animation: fadeInPortal 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid transparent;
+      backdrop-filter: blur(14px);
+    }
+
+    .announcement-banner.type-warning {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.2), rgba(17, 35, 60, 0.95));
+      border-color: var(--csl-gold);
+    }
+    .announcement-banner.type-warning .announcement-badge {
+      background: rgba(212, 168, 75, 0.25);
+      color: var(--csl-gold-soft);
+      border: 1px solid rgba(212, 168, 75, 0.45);
+    }
+
+    .announcement-banner.type-danger {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(45, 15, 22, 0.95));
+      border-color: #ef4444;
+    }
+    .announcement-banner.type-danger .announcement-badge {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .announcement-banner.type-info {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(15, 35, 60, 0.95));
+      border-color: #38bdf8;
+    }
+    .announcement-banner.type-info .announcement-badge {
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .announcement-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .announcement-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .announcement-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .announcement-header strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .announcement-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .announcement-msg {
+      font-size: 0.9rem;
+      color: #eaf1fa;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .announcement-meta {
+      font-size: 0.74rem;
+      color: rgba(234, 241, 250, 0.65);
+      font-family: var(--font-mono);
+      margin-top: 0.5rem;
+    }
+
+    /* TABS NAVEGAÇÃO SEGMENTADA */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.3rem;
+      background: rgba(13, 27, 46, 0.6);
+      padding: 0.35rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 540px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      padding: 0.95rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: #fff;
+      background: rgba(23, 50, 79, 0.45);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.2), rgba(18, 37, 63, 0.95));
+      border-color: var(--border-gold);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: var(--csl-gold);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--csl-gold);
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* CARD PRINCIPAL */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 20px;
+      padding: 2rem 1.85rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--csl-gold), transparent);
+    }
+
+    @media (max-width: 580px) {
+      .card {
+        padding: 1.4rem 1.15rem;
+      }
+    }
+
+    /* BANNER DO QR CODE */
+    .qr-banner {
+      display: none;
+      margin-bottom: 1.4rem;
+      padding: 1.1rem 1.3rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.16), rgba(18, 37, 63, 0.95));
+      border: 1.5px solid var(--csl-gold);
+      color: #fff;
+      animation: fadeInPortal 0.25s ease;
+      box-shadow: 0 8px 24px rgba(212, 168, 75, 0.15);
+    }
+
+    .qr-banner-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      color: var(--csl-gold-soft);
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .qr-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .qr-desc code {
+      font-family: var(--font-mono);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      color: var(--accent-cyan);
+    }
+
+    /* SEÇÃO PASSO A PASSO (STEP SECTION) */
+    .step-section {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.35rem;
+      transition: all 0.25s ease;
+    }
+
+    .step-section:focus-within {
+      border-color: rgba(212, 168, 75, 0.45);
+      background: rgba(20, 42, 70, 0.78);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--csl-gold-soft), var(--csl-gold));
+      color: #120e03;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(212, 168, 75, 0.35);
+    }
+
+    .step-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .step-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      display: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .step-hint:hover {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--accent-green);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.05rem;
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.01em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.94rem;
+      padding: 0.8rem 1rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(140, 162, 186, 0.55);
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--csl-gold);
+      background: rgba(18, 38, 65, 0.95);
+      box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.22), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .field select option {
+      background: #0d1f33;
+      color: #fff;
+      padding: 8px;
+    }
+
+    .field-hint-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    /* GRADE DE CATEGORIAS VISUAIS */
+    .cat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .cat-card-btn {
+      background: rgba(15, 32, 55, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 0.85rem 0.65rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--text-dim);
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+      user-select: none;
+    }
+
+    .cat-card-btn .cat-icon {
+      font-size: 1.55rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+      transition: transform 0.2s ease;
+    }
+
+    .cat-card-btn:hover {
+      border-color: rgba(123, 163, 201, 0.6);
+      color: #fff;
+      background: rgba(24, 52, 88, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .cat-card-btn:hover .cat-icon {
+      transform: scale(1.15);
+    }
+
+    .cat-card-btn.selected {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.22), rgba(24, 52, 88, 0.9));
+      border: 2px solid var(--csl-gold);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(212, 168, 75, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* CHIPS RÁPIDOS (PROBLEMAS COMUNS) */
+    .quick-chips-wrap {
+      margin-bottom: 1.1rem;
+    }
+
+    .quick-chips-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quick-chip {
+      background: rgba(16, 35, 61, 0.75);
+      border: 1px solid rgba(123, 163, 201, 0.25);
+      color: var(--text-dim);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--csl-gold);
+      color: #fff;
+      background: rgba(212, 168, 75, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* UPLOAD DE MÍDIA MODERNO */
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 2px dashed rgba(123, 163, 201, 0.35);
+      border-radius: 14px;
+      background: rgba(15, 32, 55, 0.55);
+      padding: 1.35rem 1rem;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--csl-gold);
+      color: #fff;
+      background: rgba(212, 168, 75, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .upload-box input {
+      display: none;
+    }
+
+    .upload-box-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .upload-box-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.45;
+    }
+
+    .upload-box-sub strong {
+      color: var(--csl-gold-soft);
+    }
+
+    .media-preview-wrap {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: rgba(15, 30, 52, 0.95);
+      border: 1px solid var(--border-gold);
+      animation: fadeInPortal 0.2s ease;
+    }
+
+    .media-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+    }
+
+    .btn-remove-media {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      padding: 0.28rem 0.75rem;
+      font-family: var(--font-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-remove-media:hover {
+      background: rgba(248, 113, 113, 0.28);
+      color: #fff;
+    }
+
+    .media-preview-img,
+    .media-preview-video {
+      display: none;
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      object-fit: contain;
+      background: #000;
+      margin: 0 auto;
+    }
+
+    /* BOTÃO DE ENVIO (CTA) */
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.65rem;
+      background: linear-gradient(135deg, #f3d489 0%, #d4a84b 50%, #b88628 100%);
+      color: #120e03;
+      font-family: var(--font-main);
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: 13px;
+      padding: 1.05rem 1.4rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 24px rgba(212, 168, 75, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 168, 75, 0.45);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert-error {
+      display: none;
+      margin-top: 1.1rem;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.88rem;
+      color: #fca5a5;
+      font-weight: 600;
+      animation: fadeInPortal 0.2s ease;
+    }
+
+    /* TELA DE SUCESSO */
+    .success-banner {
+      display: none;
+      margin-top: 1.35rem;
+      padding: 1.85rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(20, 65, 45, 0.65), rgba(15, 32, 55, 0.95));
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      text-align: center;
+      animation: fadeInPortal 0.3s ease;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .success-icon-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.2);
+      border: 2px solid var(--accent-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.35);
+    }
+
+    .success-banner h3 {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .protocol-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 1.1rem 0;
+      padding: 0.7rem 1.4rem;
+      border-radius: 14px;
+      background: rgba(10, 22, 38, 0.95);
+      border: 2px dashed var(--csl-gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .ticket-protocol {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--csl-gold);
+      letter-spacing: 0.03em;
+    }
+
+    .btn-copy-protocol {
+      background: rgba(212, 168, 75, 0.18);
+      border: 1px solid var(--csl-gold);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-copy-protocol:hover {
+      background: var(--csl-gold);
+      color: #120e03;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action-outline {
+      background: rgba(24, 52, 88, 0.85);
+      border: 1.5px solid var(--accent-cyan);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.68rem 1.35rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-action-outline:hover {
+      background: var(--accent-cyan);
+      color: #071729;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    /* CONSULTA E ACOMPANHAMENTO DE CHAMADOS */
+    .status-result {
+      display: none;
+      margin-top: 1.35rem;
+      padding: 1.45rem;
+      border-radius: 16px;
+      background: rgba(13, 27, 46, 0.88);
+      border: 1px solid var(--border-gold);
+      animation: fadeInPortal 0.2s ease;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-badge.open {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--csl-gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .status-badge.done {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-green);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* LINHA DO TEMPO */
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 1.15rem 0;
+      padding: 0.95rem;
+      background: rgba(16, 34, 58, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .timeline-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tl-step {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .tl-step.done {
+      color: var(--accent-green);
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.25);
+      font-weight: 700;
+    }
+
+    .tl-step.active {
+      color: var(--csl-gold-soft);
+      background: rgba(212, 168, 75, 0.14);
+      border-color: rgba(212, 168, 75, 0.35);
+      font-weight: 700;
+    }
+
+    .tl-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .tl-step.done .tl-dot {
+      background: var(--accent-green);
+      color: #052e16;
+    }
+
+    .tl-step.active .tl-dot {
+      background: var(--csl-gold);
+      color: #120e03;
+    }
+
+    .resolution-card {
+      margin-top: 1rem;
+      padding: 1.05rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(20, 65, 45, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-left: 5px solid var(--accent-green);
+      font-size: 0.9rem;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* LISTA DE CHAMADOS RECENTES */
+    .recent-ticket-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: 12px;
+      background: rgba(16, 34, 58, 0.75);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-wrap: wrap;
+    }
+
+    .recent-ticket-card:hover {
+      border-color: var(--csl-gold);
+      background: rgba(24, 52, 88, 0.85);
+      transform: translateX(3px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    /* FOOTER */
+    .portal-footer {
+      margin-top: 2.2rem;
+      text-align: center;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .footer-logos img {
+      height: 24px;
+      width: auto;
+    }
+
+    .copyright {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(234, 241, 250, 0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* AUTODIAGNÓSTICO RÁPIDO (REDUTOR DE CHAMADOS TRIVIAIS) */
+    .self-diagnose-wrap {
+      margin: 1.15rem 0 1.25rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.16), rgba(16, 35, 61, 0.96));
+      border: 1.5px solid var(--csl-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 168, 75, 0.18);
+      animation: fadeInPortal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .self-diagnose-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .self-diagnose-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--csl-gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-close-diag {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      line-height: 1;
+    }
+
+    .btn-close-diag:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .self-diagnose-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .self-diagnose-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 1.15rem;
+    }
+
+    .self-diag-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: rgba(10, 22, 38, 0.65);
+      padding: 0.55rem 0.85rem;
+      border-radius: 9px;
+      border-left: 3px solid var(--csl-gold);
+    }
+
+    .self-diag-step-item strong {
+      color: var(--csl-gold-soft);
+    }
+
+    .self-diagnose-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(212, 168, 75, 0.25);
+    }
+
+    .btn-diag-solved {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.3), rgba(20, 65, 45, 0.95));
+      border: 1.5px solid var(--accent-green);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 0.65rem 1.25rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 16px rgba(52, 211, 153, 0.25);
+    }
+
+    .btn-diag-solved:hover {
+      background: var(--accent-green);
+      color: #052e16;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(52, 211, 153, 0.45);
+    }
+
+    .btn-diag-proceed {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-dim);
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-diag-proceed:hover {
+      color: #fff;
+      border-color: var(--csl-gold);
+      background: rgba(212, 168, 75, 0.15);
+    }
+
+    /* BANNER DE PROBLEMA RESOLVIDO COM SUCESSO */
+    .self-resolved-banner {
+      margin-bottom: 1.35rem;
+      padding: 1.85rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(20, 65, 45, 0.75), rgba(13, 27, 46, 0.95));
+      border: 1.5px solid var(--accent-green);
+      animation: fadeInPortal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .self-resolved-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+    }
+
+    .self-resolved-icon {
+      font-size: 2.5rem;
+    }
+
+    .self-resolved-text h4 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .self-resolved-text p {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      max-width: 480px;
+      margin-top: 0.35rem;
+      line-height: 1.5;
+    }
+
+    .btn-resolved-reset {
+      margin-top: 0.75rem;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1.5px solid var(--accent-green);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.6rem 1.35rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-resolved-reset:hover {
+      background: var(--accent-green);
+      color: #052e16;
+      transform: translateY(-1px);
+    }
+
+    /* FERRAMENTAS TÉCNICAS DISCRETAS / PROVISÓRIAS */
+    .btn-stealth-tools {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: #94a3b8;
+      font-family: var(--font-main);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.42rem 0.68rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      opacity: 0.35;
+    }
+    .btn-stealth-tools:hover {
+      opacity: 1;
+      background: rgba(14, 165, 233, 0.18);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+    .modal-stealth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-stealth-overlay.hidden {
+      display: none !important;
+    }
+    .modal-stealth-card {
+      background: linear-gradient(145deg, #0b1526, #060b14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(56, 189, 248, 0.2);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      padding: 1.5rem;
+      color: #f1f5f9;
+      position: relative;
+    }
+    .stealth-download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      margin-bottom: 0.65rem;
+    }
+    .stealth-download-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+      color: #fff;
+    }
+    .stealth-download-btn.primary-pack {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.2), rgba(15, 23, 42, 0.9));
+      border-color: rgba(212, 168, 75, 0.5);
+    }
+    .stealth-download-btn.primary-pack:hover {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.35), rgba(15, 23, 42, 0.95));
+      border-color: #d4a84b;
+      box-shadow: 0 4px 18px rgba(212, 168, 75, 0.3);
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="portal-shell">
+
+  <!-- CABEÇALHO ELEGANTE COM MARCA OFICIAL CASA SÃO LUIZ -->
+  <header class="portal-header">
+    <div class="header-main-row">
+      <div class="brand-identity">
+        <!-- Logo Oficial Casa São Luiz (Brasão dourado + tipografia branca em alta definição) -->
+        <img src="/logos/logo-gold-white.png" alt="Casa São Luiz" class="brand-logo-img" />
+        
+        <!-- Divisor sutil em dourado nobre -->
+        <div class="brand-sep"></div>
+
+        <!-- Departamento de TI e Status em Tempo Real -->
+        <div class="ti-badge-col">
+          <span class="ti-dept-name">Tecnologia da Informação</span>
+          <div class="status-live-chip">
+            <span class="live-dot"></span>
+            <span>Atendimento Online</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right" style="display:flex;align-items:center;gap:.5rem;">
+        <!-- Botão Técnico Discreto / Provisório -->
+        <button type="button" id="btn-secret-tools" onclick="openSecretToolsModal()" title="Ferramentas Técnicas TI (Download Rápido · Atalho: Ctrl+Shift+D)" class="btn-stealth-tools">
+          <span>🛠️</span>
+          <span style="font-size:.72rem;">Setup TI</span>
+        </button>
+
+        <a href="/login.html" class="btn-ghost">
+          <span>🔒</span>
+          <span>Área Técnica (TI)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-sub-banner">
+      <div class="header-prompt">
+        Precisa de suporte? <strong>Abra seu chamado em instantes</strong> — sem necessidade de login ou senha.
+      </div>
+    </div>
+  </header>
+
+  <!-- MODAL PROVISÓRIO DE FERRAMENTAS TÉCNICAS (DOWNLOAD RÁPIDO) -->
+  <div id="secret-tools-modal" class="modal-stealth-overlay hidden" onclick="if(event.target===this)closeSecretToolsModal()">
+    <div class="modal-stealth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.65rem;">
+        <div style="display:flex;align-items:center;gap:.6rem;">
+          <span style="font-size:1.4rem;">🛠️</span>
+          <div>
+            <div style="font-weight:800;font-size:1rem;color:#38bdf8;">Instaladores Técnicos CSL</div>
+            <div style="font-size:.72rem;color:#94a3b8;">Ferramentas de Suporte Remoto e Telemetria (Atalho: Ctrl+Shift+D)</div>
+          </div>
+        </div>
+        <button type="button" id="btn-close-secret-modal" onclick="closeSecretToolsModal()" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;padding:.2rem .4rem;border-radius:6px;">✕</button>
+      </div>
+
+      <div style="margin-bottom:1.1rem;font-size:.78rem;color:#cbd5e1;line-height:1.45;">
+        Clique abaixo para baixar diretamente neste computador ou copiar para o pendrive:
+      </div>
+
+      <!-- Opção 1: Pacote Completo (Recomendado) -->
+      <a href="/CSL_Instalador_Remoto.zip" download="CSL_Instalador_Remoto.zip" class="stealth-download-btn primary-pack" id="link-download-pack">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <span style="font-size:1.6rem;">📦</span>
+          <div>
+            <div style="font-weight:800;color:#facc15;font-size:.88rem;">Pacote Completo para Pendrive (.ZIP)</div>
+            <div style="font-size:.7rem;color:#cbd5e1;">Contém RustDesk, Agente CSL e instaladores automáticos</div>
+          </div>
+        </div>
+        <span style="font-size:.74rem;font-weight:700;color:#facc15;padding:.25rem .55rem;border-radius:6px;background:rgba(212,168,75,.2);border:1px solid rgba(212,168,75,.35);">BAIXAR ZIP ⬇</span>
+      </a>
+
+      <!-- Opção 2: Instalador RustDesk + Agente (.BAT) -->
+      <a href="/instalar-rustdesk.bat" download="instalar-rustdesk.bat" class="stealth-download-btn" id="link-download-rustdesk-bat">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <span style="font-size:1.5rem;">🦀</span>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:.84rem;">Instalador RustDesk + Agente (.BAT)</div>
+            <div style="font-size:.7rem;color:#8ba7c4;">Instala RustDesk com servidor próprio e o Agente CSL</div>
+          </div>
+        </div>
+        <span style="font-size:.72rem;font-weight:600;color:#38bdf8;padding:.2rem .5rem;border-radius:6px;background:rgba(56,189,248,.15);">BAIXAR .BAT ⬇</span>
+      </a>
+
+      <!-- Opção 3: Somente Agente CSL (.BAT) -->
+      <a href="/instalar-agente.bat" download="instalar-agente.bat" class="stealth-download-btn" id="link-download-agent-bat">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <span style="font-size:1.5rem;">⚡</span>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:.84rem;">Instalador Somente Agente CSL (.BAT)</div>
+            <div style="font-size:.7rem;color:#8ba7c4;">Para máquinas que já possuem o RustDesk instalado</div>
+          </div>
+        </div>
+        <span style="font-size:.72rem;font-weight:600;color:#38bdf8;padding:.2rem .5rem;border-radius:6px;background:rgba(56,189,248,.15);">BAIXAR .BAT ⬇</span>
+      </a>
+
+      <!-- Opção 4: Script PowerShell Avulso (.PS1) -->
+      <a href="/csl-agent.ps1" download="csl-agent.ps1" class="stealth-download-btn" id="link-download-agent-ps1">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <span style="font-size:1.5rem;">📜</span>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:.84rem;">Micro-Agente PowerShell (.PS1)</div>
+            <div style="font-size:.7rem;color:#8ba7c4;">Arquivo fonte do script de telemetria e ações em 1 clique</div>
+          </div>
+        </div>
+        <span style="font-size:.72rem;font-weight:600;color:#38bdf8;padding:.2rem .5rem;border-radius:6px;background:rgba(56,189,248,.15);">BAIXAR .PS1 ⬇</span>
+      </a>
+
+      <div style="margin-top:.85rem;padding:.55rem .75rem;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:8px;font-size:.72rem;color:#94a3b8;">
+        💡 <strong style="color:#e0f2fe;">Dica Técnica:</strong> Execute os arquivos <code>.bat</code> com 2 cliques para ativar com permissões automáticas de Administrador.
+      </div>
+    </div>
+  </div>
+
+  <!-- MURAL / COMUNICADO GERAL DA TI (NOTIFICAÇÕES EM TEMPO REAL) -->
+  <div id="general-announcement" class="announcement-banner" style="display:none">
+    <div class="announcement-inner">
+      <div id="announcement-icon" class="announcement-icon">📢</div>
+      <div class="announcement-content">
+        <div class="announcement-header">
+          <strong id="announcement-title">Aviso Importante da TI</strong>
+          <span id="announcement-badge" class="announcement-badge">Aviso TI</span>
+        </div>
+        <div id="announcement-message" class="announcement-msg"></div>
+        <div id="announcement-meta" class="announcement-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO DE ABAS -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tab-new-btn">
+      <span>➕ Abrir Novo Chamado</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-check-btn">
+      <span>🔍 Acompanhar Meus Chamados</span>
+      <span class="tab-badge" id="recent-count-badge" style="display:none">0</span>
+    </button>
+  </div>
+
+  <!-- ABA 1: ABRIR CHAMADO (FORMULÁRIO PASSO A PASSO) -->
+  <section class="card" id="panel-new">
+    
+    <!-- BANNER DE IDENTIFICAÇÃO INTELIGENTE VIA QR CODE -->
+    <div id="qr-equipment-banner" class="qr-banner">
+      <div class="qr-banner-head">
+        <span>⚡</span> <span>Equipamento Reconhecido via QR Code</span>
+      </div>
+      <div id="qr-equipment-desc" class="qr-desc"></div>
+    </div>
+
+    <!-- BANNER DE SUCESSO DE AUTODIAGNÓSTICO (CHAMADO RESOLVIDO PELO PRÓPRIO USUÁRIO) -->
+    <div id="self-resolved-success" class="self-resolved-banner" style="display:none">
+      <div class="self-resolved-inner">
+        <div class="self-resolved-icon">🎉</div>
+        <div class="self-resolved-text">
+          <h4>Excelente! Problema resolvido com sucesso!</h4>
+          <p>Você economizou seu tempo e ajudou a equipe de TI a manter o suporte ágil. Nenhum chamado precisou ser aberto.</p>
+        </div>
+        <button type="button" class="btn-resolved-reset" id="btn-resolved-reset" onclick="resetSelfDiagnose()">
+          <span>➕</span> <span>Abrir outro chamado se precisar</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="public-ticket-form">
+
+      <!-- PASSO 1: IDENTIFICAÇÃO DO SOLICITANTE -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <span class="step-title">Quem está solicitando ajuda?</span>
+          </div>
+          <span class="step-hint" id="saved-user-hint" title="Clique para limpar os dados salvos neste navegador">
+            ✓ Dados salvos neste navegador (limpar)
+          </span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="req-name">👤 Seu Nome *</label>
+            <input id="req-name" type="text" placeholder="Digite seu nome (Ex.: Mariana Silva)" required maxlength="80" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="req-sector">🏢 Seu Setor / Departamento *</label>
+            <select id="req-sector" required>
+              <option value="">Selecione o setor...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:0.85rem">
+          <label for="req-phone">📱 Seu WhatsApp (opcional — receba o aviso quando o chamado for concluído)</label>
+          <input id="req-phone" type="tel" placeholder="(21) 99999-9999" maxlength="20" autocomplete="tel" />
+          <span class="field-hint-text">💡 Se preenchido, você receberá mensagens automáticas sobre o andamento e conclusão do chamado.</span>
+        </div>
+      </div>
+
+      <!-- PASSO 2: QUAL É O PROBLEMA -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <span class="step-title">Qual é o problema ou solicitação?</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Selecione a categoria do problema:</label>
+          <div class="cat-cards-grid" id="cat-cards-grid"></div>
+          <!-- Select oculto sincronizado para compatibilidade com APIs e scripts legados -->
+          <select id="req-category" style="display:none"></select>
+        </div>
+
+        <!-- ATALHOS RÁPIDOS PARA PROBLEMAS FREQUENTES -->
+        <div class="quick-chips-wrap">
+          <span class="quick-chips-label">⚡ Preenchimento rápido de problemas comuns:</span>
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Impressora não está imprimindo', 'Impressora')">🖨️ Impressora travada / não imprime</button>
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Troca de toner ou papel enroscado', 'Impressora')">📄 Toner / Papel preso</button>
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Computador sem internet ou sem conexão de rede', 'Rede')">🌐 Sem internet / Sem rede</button>
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Computador lento ou travando', 'Hardware')">💻 Computador travando</button>
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Erro ou lentidão no sistema interno', 'Software')">🖥️ Erro no sistema</button>
+            <button type="button" class="quick-chip" onclick="fillQuickIssue('Esqueci minha senha / Acesso bloqueado', 'Acesso / Senha')">🔑 Senha / Acesso</button>
+          </div>
+        </div>
+
+        <!-- CARD DE AUTODIAGNÓSTICO RÁPIDO (REDUTOR DE CHAMADOS TRIVIAIS) -->
+        <div id="self-diagnose-card" class="self-diagnose-wrap" style="display:none">
+          <div class="self-diagnose-header">
+            <div class="self-diagnose-badge">
+              <span id="self-diag-icon">💡</span>
+              <span id="self-diag-category">Dica de Resolução Rápida</span>
+            </div>
+            <button type="button" class="btn-close-diag" id="btn-close-diag" onclick="dismissSelfDiagnose()" title="Fechar sugestão">✕</button>
+          </div>
+
+          <div class="self-diagnose-title" id="self-diag-title">Tente isto em 15 segundos antes de abrir o chamado:</div>
+          <div class="self-diagnose-steps" id="self-diag-steps"></div>
+
+          <div class="self-diagnose-actions">
+            <button type="button" class="btn-diag-solved" id="btn-diag-solved" onclick="markSelfResolved()">
+              <span>🎉</span> <span>Funcionou! Consegui resolver!</span>
+            </button>
+            <button type="button" class="btn-diag-proceed" id="btn-diag-proceed" onclick="proceedWithTicket()">
+              <span>Não resolveu · Continuar abrindo chamado</span> <span>➔</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="req-title">✏️ Resumo do Problema *</label>
+          <input id="req-title" type="text" placeholder="Ex.: Impressora da recepção parou de puxar papel..." required maxlength="120" />
+        </div>
+
+        <div class="field">
+          <label for="req-desc">📝 Detalhes adicionais (opcional)</label>
+          <textarea id="req-desc" placeholder="Se desejar, descreva o que aconteceu, mensagem de erro exibida na tela ou ponto de referência..."></textarea>
+        </div>
+      </div>
+
+      <!-- PASSO 3: FOTO, PRINT OU VÍDEO (OPCIONAL) -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <span class="step-title">Anexar Foto, Print ou Vídeo (Opcional)</span>
+          </div>
+        </div>
+
+        <label class="upload-box" id="req-upload-label">
+          <span class="upload-box-icon">📷</span>
+          <span style="font-weight:700;color:#fff">Toque aqui para anexar uma foto ou vídeo</span>
+          <span class="upload-box-sub">
+            Se estiver no computador, você pode tirar um print e apenas apertar <strong>Ctrl + V</strong> nesta tela para colar diretamente!
+          </span>
+          <input type="file" id="req-file" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,video/mp4,video/webm,video/quicktime,video/ogg" />
+        </label>
+
+        <div class="media-preview-wrap" id="media-preview-wrap">
+          <div class="media-preview-top">
+            <span id="media-file-name">anexo</span>
+            <button type="button" class="btn-remove-media" id="btn-remove-media">✕ Remover anexo</button>
+          </div>
+          <img id="media-preview-img" class="media-preview-img" alt="Prévia da imagem" />
+          <video id="media-preview-video" class="media-preview-video" controls></video>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn-submit">
+        <span>🚀</span>
+        <span>Enviar Chamado para a TI Agora</span>
+      </button>
+    </form>
+
+    <div id="new-error" class="alert-error"></div>
+
+    <!-- TELA DE SUCESSO APÓS ABERTURA DO CHAMADO -->
+    <div id="new-success" class="success-banner">
+      <div class="success-icon-badge">✓</div>
+      <h3>Chamado Enviado com Sucesso!</h3>
+      <p style="font-size:0.9rem;color:var(--text-dim);margin-top:0.35rem">
+        A equipe de TI já foi alertada em tempo real no NOC. Guarde o número do seu protocolo:
+      </p>
+
+      <div class="protocol-card">
+        <span class="ticket-protocol" id="created-protocol">#0</span>
+        <button type="button" class="btn-copy-protocol" id="btn-copy-protocol" onclick="copyCreatedProtocol()">
+          <span>📋</span> <span id="copy-btn-text">Copiar</span>
+        </button>
+      </div>
+
+      <p style="font-size:0.82rem;color:var(--text-muted)">
+        Este chamado ficou salvo automaticamente neste computador. Você pode consultá-lo a qualquer momento na aba <strong>"Acompanhar Meus Chamados"</strong>.
+      </p>
+
+      <div class="success-actions">
+        <button type="button" class="btn-action-outline" id="btn-track-created">
+          <span>🔍</span> <span>Ver Andamento Deste Chamado</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2: ACOMPANHAR MEUS CHAMADOS (CONSULTA E HISTÓRICO) -->
+  <section class="card" id="panel-check" style="display:none">
+
+    <!-- BUSCA DIRETA POR NÚMERO DE PROTOCOLO (QUALQUER COMPUTADOR / CELULAR) -->
+    <div style="margin-bottom:1.5rem;padding:1.05rem 1.2rem;border-radius:14px;background:rgba(13,28,50,0.78);border:1px solid rgba(56,189,248,0.28);display:flex;align-items:center;justify-content:space-between;gap:0.9rem;flex-wrap:wrap">
+      <div style="flex:1;min-width:210px">
+        <div style="font-size:0.95rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:0.45rem">
+          <span>🔎</span>
+          <span>Consultar por Número de Protocolo</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.18rem">
+          Abriu pelo celular (QR Code) ou em outro setor? Digite o número do protocolo (ex.: <strong>#42</strong>):
+        </div>
+      </div>
+      <form id="protocol-search-form" onsubmit="handleProtocolSearch(event)" style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">
+        <input
+          type="text"
+          id="protocol-search-input"
+          placeholder="Ex: #125 ou 125"
+          inputmode="numeric"
+          style="width:155px;padding:0.65rem 0.9rem;border-radius:10px;background:rgba(7,19,34,0.9);border:1.5px solid var(--border-subtle);color:#fff;font-family:var(--font-mono);font-size:0.92rem;font-weight:700;outline:none"
+        />
+        <button
+          type="submit"
+          id="btn-protocol-search"
+          style="padding:0.66rem 1.15rem;border-radius:10px;border:1px solid rgba(212,168,75,0.55);background:linear-gradient(135deg,#e5bc63,#c89632);color:#091524;font-weight:800;font-size:0.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.4rem;white-space:nowrap"
+        >
+          <span>🔍</span>
+          <span>Consultar</span>
+        </button>
+      </form>
+    </div>
+    
+    <div id="recent-tickets-wrap" style="margin-bottom:1.6rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.95rem;flex-wrap:wrap;gap:0.6rem">
+        <div>
+          <div style="font-size:1.06rem;font-weight:800;color:#fff">🕒 Chamados Recentes deste Computador</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Toque em qualquer chamado para verificar o status em tempo real:</div>
+        </div>
+        <button type="button" id="btn-clear-recent" style="display:none;background:transparent;border:1px solid var(--border-subtle);border-radius:8px;padding:0.32rem 0.75rem;color:var(--text-muted);font-family:var(--font-mono);font-size:0.68rem;cursor:pointer;transition:all .15s">
+          limpar histórico
+        </button>
+      </div>
+
+      <div id="recent-tickets-list" style="display:flex;flex-direction:column;gap:0.65rem"></div>
+
+      <div id="recent-empty-state" style="display:none;text-align:center;padding:2.6rem 1.4rem;border:1.5px dashed var(--border-subtle);border-radius:14px;margin-top:0.4rem;background:rgba(15,30,52,0.4)">
+        <div style="font-size:2.4rem;margin-bottom:0.5rem">✨</div>
+        <div style="font-size:1rem;font-weight:800;color:#fff">Nenhum chamado aberto recentemente neste navegador</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.35rem;line-height:1.5;max-width:460px;margin-left:auto;margin-right:auto">
+          Quando você abrir um chamado pela aba <strong>Novo Chamado</strong>, ele aparecerá aqui para você acompanhar a solução pela equipe de TI.
+        </p>
+      </div>
+    </div>
+
+    <div id="check-error" class="alert-error"></div>
+
+    <!-- CARD DETALHADO DO CHAMADO SELECIONADO -->
+    <div id="check-result" class="status-result">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem">
+        <strong id="res-title" style="font-size:1.1rem;color:#fff">#0</strong>
+        <span id="res-badge" class="status-badge open">Na Fila da TI</span>
+      </div>
+
+      <!-- LINHA DO TEMPO EM 3 ETAPAS -->
+      <div class="timeline-steps" id="res-timeline"></div>
+
+      <!-- METADADOS -->
+      <div id="res-meta" style="font-size:0.84rem;color:var(--text-dim);line-height:1.75;background:rgba(18,37,63,0.6);padding:0.9rem 1.1rem;border-radius:10px;border:1px solid var(--border-subtle)"></div>
+
+      <!-- RECADO DO TÉCNICO -->
+      <div id="res-note" style="display:none;margin-top:0.95rem;padding:0.95rem 1.15rem;border-radius:12px;background:rgba(212,168,75,0.14);border:1px solid rgba(212,168,75,0.45);font-size:0.88rem;color:#fff;line-height:1.6"></div>
+
+      <!-- SOLUÇÃO APLICADA PELA TI -->
+      <div id="res-solution" class="resolution-card" style="display:none"></div>
+
+      <!-- AVISO DE CHAMADO CONCLUÍDO -->
+      <div id="res-done-msg" style="display:none;margin-top:1rem;padding:1.1rem;border-radius:12px;background:rgba(52,211,153,0.12);border:1.5px solid rgba(52,211,153,0.4);text-align:center">
+        <div style="font-weight:800;color:var(--accent-green);font-size:1.05rem;margin-bottom:0.25rem">✅ Chamado Concluído com Sucesso</div>
+        <p style="font-size:0.84rem;color:var(--text-dim);margin:0">Este chamado já foi solucionado e arquivado pela equipe de Tecnologia da Informação.</p>
+      </div>
+
+      <!-- AVALIAÇÃO DE SATISFAÇÃO (CSAT 1 A 5 ESTRELAS) -->
+      <div id="res-csat-box" style="display:none;margin-top:1rem;padding:1.15rem 1.25rem;border-radius:14px;background:rgba(212,168,75,0.1);border:1.5px solid rgba(212,168,75,0.4);text-align:center">
+        <div id="csat-form-view">
+          <div style="font-weight:800;color:var(--csl-gold-soft);font-size:0.98rem;margin-bottom:0.25rem">⭐ Como foi o atendimento da equipe de TI?</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin:0 0 0.8rem 0">Sua avaliação ajuda a melhorar continuamente o suporte da Casa São Luiz:</p>
+          <div id="csat-stars-row" style="display:flex;justify-content:center;gap:0.45rem;margin-bottom:0.85rem;flex-wrap:wrap">
+            <button type="button" class="csat-star-btn" data-rating="1" onclick="selectCsatStar(1)" style="padding:0.45rem 0.75rem;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(10,22,40,0.85);color:#fff;cursor:pointer;font-size:0.85rem;font-weight:700;transition:all .15s">⭐ 1</button>
+            <button type="button" class="csat-star-btn" data-rating="2" onclick="selectCsatStar(2)" style="padding:0.45rem 0.75rem;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(10,22,40,0.85);color:#fff;cursor:pointer;font-size:0.85rem;font-weight:700;transition:all .15s">⭐⭐ 2</button>
+            <button type="button" class="csat-star-btn" data-rating="3" onclick="selectCsatStar(3)" style="padding:0.45rem 0.75rem;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(10,22,40,0.85);color:#fff;cursor:pointer;font-size:0.85rem;font-weight:700;transition:all .15s">⭐⭐⭐ 3</button>
+            <button type="button" class="csat-star-btn" data-rating="4" onclick="selectCsatStar(4)" style="padding:0.45rem 0.75rem;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(10,22,40,0.85);color:#fff;cursor:pointer;font-size:0.85rem;font-weight:700;transition:all .15s">⭐⭐⭐⭐ 4</button>
+            <button type="button" class="csat-star-btn" data-rating="5" onclick="selectCsatStar(5)" style="padding:0.45rem 0.85rem;border-radius:9px;border:1px solid rgba(212,168,75,0.55);background:rgba(212,168,75,0.2);color:#fde68a;cursor:pointer;font-size:0.85rem;font-weight:800;transition:all .15s">⭐⭐⭐⭐⭐ 5</button>
+          </div>
+          <div style="max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:0.55rem">
+            <input type="text" id="csat-comment-input" maxlength="400" placeholder="Comentário ou elogio opcional para a equipe de TI..." style="width:100%;padding:0.55rem 0.85rem;border-radius:9px;background:rgba(7,19,34,0.9);border:1px solid var(--border-subtle);color:#fff;font-size:0.82rem;box-sizing:border-box" />
+            <button type="button" id="btn-submit-csat" onclick="submitTicketCsat()" style="align-self:center;padding:0.55rem 1.35rem;border-radius:9px;border:none;background:linear-gradient(135deg,#e5bc63,#c89632);color:#091524;font-weight:800;font-size:0.82rem;cursor:pointer">
+              💛 Enviar Avaliação
+            </button>
+          </div>
+        </div>
+        <div id="csat-thanks-view" style="display:none">
+          <div style="font-weight:800;color:#fde68a;font-size:0.96rem" id="csat-thanks-stars">⭐⭐⭐⭐⭐</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);margin-top:0.25rem" id="csat-thanks-text">Obrigado! Sua avaliação foi registrada pela equipe de TI.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RODAPÉ OFICIAL -->
+  <footer class="portal-footer">
+    <div class="footer-logos">
+      <img src="/logos/brasao-branco.png" alt="Brasão Casa São Luiz" />
+    </div>
+    <div class="copyright">
+      Casa São Luiz · Departamento de Tecnologia da Informação
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // GERENCIAMENTO DE ABAS
+  const tabNewBtn   = document.getElementById("tab-new-btn");
+  const tabCheckBtn = document.getElementById("tab-check-btn");
+  const panelNew    = document.getElementById("panel-new");
+  const panelCheck  = document.getElementById("panel-check");
+  let lastCreatedId = null;
+
+  // Parâmetros de QR Code do Equipamento
+  const urlParams = new URLSearchParams(window.location.search);
+  const qEq = (urlParams.get("eq") || "").trim();
+  const qSetor = (urlParams.get("setor") || "").trim();
+  const qIp = (urlParams.get("ip") || "").trim();
+  const qEqId = (urlParams.get("eq_id") || "").trim();
+
+  function applyQrEquipmentParams() {
+    if (qEq || qSetor || qIp) {
+      const banner = document.getElementById("qr-equipment-banner");
+      const desc   = document.getElementById("qr-equipment-desc");
+      if (banner && desc) {
+        banner.style.display = "block";
+        const parts = [];
+        if (qEq)    parts.push(`<strong>Dispositivo:</strong> ${escHtml(qEq)}`);
+        if (qSetor) parts.push(`<strong>Setor:</strong> ${escHtml(qSetor)}`);
+        if (qIp)    parts.push(`<strong>IP:</strong> <code>${escHtml(qIp)}</code>`);
+        desc.innerHTML = parts.join(" &nbsp;·&nbsp; ");
+      }
+    }
+  }
+
+  tabNewBtn.addEventListener("click", () => {
+    tabNewBtn.classList.add("active");
+    tabCheckBtn.classList.remove("active");
+    panelNew.style.display = "block";
+    panelCheck.style.display = "none";
+  });
+
+  tabCheckBtn.addEventListener("click", () => {
+    tabCheckBtn.classList.add("active");
+    tabNewBtn.classList.remove("active");
+    panelCheck.style.display = "block";
+    panelNew.style.display = "none";
+    renderRecentTickets();
+  });
+
+  document.getElementById("btn-track-created")?.addEventListener("click", () => {
+    if (!lastCreatedId) return;
+    tabCheckBtn.click();
+    quickCheckTicket(lastCreatedId);
+  });
+
+  function copyCreatedProtocol() {
+    const protoEl = document.getElementById("created-protocol");
+    const btnText = document.getElementById("copy-btn-text");
+    if (!protoEl) return;
+    const cleanProto = protoEl.textContent.trim().replace(/^#/, "");
+    navigator.clipboard.writeText(cleanProto).then(() => {
+      if (btnText) {
+        const orig = btnText.textContent;
+        btnText.textContent = "Copiado!";
+        setTimeout(() => { btnText.textContent = orig; }, 2000);
+      }
+    }).catch(() => {});
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function categoryIcon(catName) {
+    const c = String(catName || "").toLowerCase();
+    if (c.includes("impress")) return "🖨️";
+    if (c.includes("rede") || c.includes("internet") || c.includes("wi-fi")) return "🌐";
+    if (c.includes("hard") || c.includes("comput") || c.includes("pc") || c.includes("equip")) return "💻";
+    if (c.includes("soft") || c.includes("sistem")) return "🖥️";
+    if (c.includes("senha") || c.includes("acesso") || c.includes("login")) return "🔑";
+    if (c.includes("telef") || c.includes("ramal")) return "📞";
+    if (c.includes("câmer") || c.includes("camer")) return "📹";
+    return "📋";
+  }
+
+  const DIAGNOSTIC_TIPS = {
+    "impressora": {
+      icon: "🖨️",
+      categoryName: "Diagnóstico Rápido: Impressora & Toner",
+      title: "Problema com impressora? Tente isto em 15 segundos:",
+      steps: [
+        "<strong>1. Luzes de aviso:</strong> Se a luz estiver vermelha/laranja piscando, verifique se a tampa está bem fechada e se há papel na gaveta 1.",
+        "<strong>2. Papel preso:</strong> Puxe a bandeja ou abra o compartimento do toner e retire com cuidado qualquer folha enroscada nos roletes.",
+        "<strong>3. Cabos firmes:</strong> Verifique se o cabo de rede (azul) ou cabo USB atrás da impressora está bem conectado.",
+        "<strong>4. Reinício de 10s (Resolve 80% das filas travadas):</strong> Desligue a impressora no botão de energia, aguarde 10 segundos e ligue-a novamente."
+      ]
+    },
+    "rede": {
+      icon: "🌐",
+      categoryName: "Diagnóstico Rápido: Rede & Internet",
+      title: "Sem conexão com a internet ou sistema? Teste isto:",
+      steps: [
+        "<strong>1. Cabo de rede:</strong> Olhe atrás do computador e veja se a luzinha da conexão de rede está acesa ou piscando.",
+        "<strong>2. Reconectar cabo:</strong> Retire o cabo de rede azul/cinza e encaixe novamente com firmeza até ouvir o 'click'.",
+        "<strong>3. Wi-Fi (Notebooks):</strong> No canto inferior direito da barra de tarefas, clique no ícone de rede, desative o Wi-Fi e ative novamente.",
+        "<strong>4. Aguarde 10 segundos:</strong> Após reencaixar, aguarde alguns instantes para a rede restabelecer automaticamente."
+      ]
+    },
+    "hardware": {
+      icon: "💻",
+      categoryName: "Diagnóstico Rápido: Computador Lento / Travando",
+      title: "Computador travando ou lento? Tente estas ações:",
+      steps: [
+        "<strong>1. Reinicialização preventiva:</strong> Computadores ligados há muitos dias acumulam processos travados. Clique em <em>Iniciar ➔ Reiniciar</em>.",
+        "<strong>2. Fechar abas pesadas:</strong> Feche janelas do navegador ou programas pesados que não estiver utilizando no momento.",
+        "<strong>3. Se a tela travou:</strong> Pressione <code>Ctrl + Shift + Esc</code> para abrir o Gerenciador de Tarefas e finalizar o aplicativo travado."
+      ]
+    },
+    "acesso / senha": {
+      icon: "🔑",
+      categoryName: "Diagnóstico Rápido: Senha & Acesso",
+      title: "Senha incorreta ou acesso bloqueado? Verifique:",
+      steps: [
+        "<strong>1. Tecla Caps Lock:</strong> Olhe no teclado se a luz da tecla Caps Lock (Fixa) está acesa (ela altera letras maiúsculas e minúsculas).",
+        "<strong>2. Teclado numérico:</strong> Se estiver digitando no teclado numérico lateral, confirme se a tecla <code>Num Lock</code> está ativada.",
+        "<strong>3. Espaços invisíveis:</strong> Ao copiar e colar sua senha, certifique-se de não selecionar espaços em branco antes ou depois da palavra."
+      ]
+    },
+    "software": {
+      icon: "🖥️",
+      categoryName: "Diagnóstico Rápido: Erro no Sistema / ERP",
+      title: "Lentidão ou erro em sistema web? Experimente:",
+      steps: [
+        "<strong>1. Limpeza de cache (Hard Refresh):</strong> No navegador, pressione <code>Ctrl + F5</code> ou <code>Ctrl + Shift + R</code> para forçar atualização limpa.",
+        "<strong>2. Fechar e reabrir:</strong> Feche todas as janelas do sistema ou navegador e faça login novamente.",
+        "<strong>3. Teste em outro navegador:</strong> Se o sistema falhar no Chrome, teste abrir no Edge para verificar se o problema persiste."
+      ]
+    }
+  };
+
+  let currentDiagKey = null;
+
+  function getDiagKey(text) {
+    const s = String(text || "").toLowerCase();
+    if (s.includes("impress") || s.includes("toner") || s.includes("papel")) return "impressora";
+    if (s.includes("rede") || s.includes("internet") || s.includes("wi-fi") || s.includes("wifi")) return "rede";
+    if (s.includes("hard") || s.includes("comput") || s.includes("pc") || s.includes("lento") || s.includes("trav")) return "hardware";
+    if (s.includes("senha") || s.includes("acesso") || s.includes("login") || s.includes("bloque")) return "acesso / senha";
+    if (s.includes("soft") || s.includes("sistem") || s.includes("erro") || s.includes("programa")) return "software";
+    return null;
+  }
+
+  function showSelfDiagnose(identifier) {
+    const key = getDiagKey(identifier);
+    const card = document.getElementById("self-diagnose-card");
+    if (!card) return;
+    if (!key || !DIAGNOSTIC_TIPS[key]) {
+      card.style.display = "none";
+      return;
+    }
+    currentDiagKey = key;
+    const diag = DIAGNOSTIC_TIPS[key];
+    document.getElementById("self-diag-icon").textContent = diag.icon;
+    document.getElementById("self-diag-category").textContent = diag.categoryName;
+    document.getElementById("self-diag-title").textContent = diag.title;
+    
+    const stepsBox = document.getElementById("self-diag-steps");
+    stepsBox.innerHTML = diag.steps.map(step => `
+      <div class="self-diag-step-item">
+        <span>⚡</span>
+        <div>${step}</div>
+      </div>
+    `).join("");
+
+    card.style.display = "block";
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function dismissSelfDiagnose() {
+    const card = document.getElementById("self-diagnose-card");
+    if (card) card.style.display = "none";
+  }
+
+  function proceedWithTicket() {
+    dismissSelfDiagnose();
+    const titleInput = document.getElementById("req-title");
+    if (titleInput) {
+      titleInput.focus();
+      titleInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function markSelfResolved() {
+    const diag = currentDiagKey ? DIAGNOSTIC_TIPS[currentDiagKey] : null;
+    const form = document.getElementById("public-ticket-form");
+    const card = document.getElementById("self-diagnose-card");
+    const okBox = document.getElementById("self-resolved-success");
+    
+    if (card) card.style.display = "none";
+    if (form) form.style.display = "none";
+    if (okBox) {
+      okBox.style.display = "block";
+      okBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Telemetria opcional para registrar o chamado evitado
+    fetch("/public/self-resolved", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        category: currentDiagKey || "Geral",
+        tip: diag?.title || "Dica de autodiagnóstico",
+        requester: document.getElementById("req-name")?.value || "Colaborador",
+        sector: document.getElementById("req-sector")?.value || "Geral"
+      })
+    }).catch(() => {});
+
+    try {
+      const prev = Number(localStorage.getItem("csl_self_resolved_count") || "0");
+      localStorage.setItem("csl_self_resolved_count", String(prev + 1));
+    } catch {}
+  }
+
+  function resetSelfDiagnose() {
+    const form = document.getElementById("public-ticket-form");
+    const okBox = document.getElementById("self-resolved-success");
+    if (okBox) okBox.style.display = "none";
+    if (form) {
+      form.style.display = "block";
+      form.reset();
+    }
+    dismissSelfDiagnose();
+  }
+
+  let availableCategories = [];
+
+  function selectCategoryCard(catValue) {
+    const sel = document.getElementById("req-category");
+    if (sel) sel.value = catValue;
+    document.querySelectorAll(".cat-card-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.dataset.cat === catValue);
+    });
+    showSelfDiagnose(catValue);
+  }
+
+  function renderCategoryCards(categories, defaultCat = "Outros") {
+    availableCategories = categories;
+    const grid = document.getElementById("cat-cards-grid");
+    if (!grid) return;
+    const chosen = categories.includes(defaultCat) ? defaultCat : (categories[0] || "Outros");
+    grid.innerHTML = categories.map(c => `
+      <button type="button" class="cat-card-btn ${c === chosen ? "selected" : ""}" data-cat="${escHtml(c)}" onclick="selectCategoryCard(this.dataset.cat)">
+        <span class="cat-icon">${categoryIcon(c)}</span>
+        <span>${escHtml(c)}</span>
+      </button>
+    `).join("");
+  }
+
+  function fillQuickIssue(titleText, preferredCategory) {
+    const titleInput = document.getElementById("req-title");
+    if (titleInput) {
+      titleInput.value = titleText;
+      titleInput.focus();
+    }
+    if (preferredCategory && availableCategories.length) {
+      const match = availableCategories.find(c =>
+        c.toLowerCase().includes(preferredCategory.toLowerCase().split(" ")[0])
+      );
+      if (match) selectCategoryCard(match);
+    }
+    showSelfDiagnose(preferredCategory || titleText);
+  }
+
+  function getRecentTickets() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("csl_recent_tickets") || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateRecentBadge() {
+    const list  = getRecentTickets();
+    const badge = document.getElementById("recent-count-badge");
+    if (!badge) return;
+    if (list.length > 0) {
+      badge.textContent = list.length;
+      badge.style.display = "inline-block";
+    } else {
+      badge.style.display = "none";
+    }
+  }
+
+  function saveRecentTicket(task) {
+    if (!task || !task.id) return;
+    const list = getRecentTickets().filter(x => Number(x.id) !== Number(task.id));
+    list.unshift({
+      id: task.id,
+      title: task.title || "Chamado",
+      sector: task.sector || "",
+      createdAt: task.createdAt || new Date().toISOString(),
+    });
+    localStorage.setItem("csl_recent_tickets", JSON.stringify(list.slice(0, 8)));
+    updateRecentBadge();
+    renderRecentTickets();
+  }
+
+  function removeRecentTicket(id) {
+    if (!id) return;
+    const list = getRecentTickets().filter(x => Number(x.id) !== Number(id));
+    localStorage.setItem("csl_recent_tickets", JSON.stringify(list));
+    updateRecentBadge();
+    renderRecentTickets();
+  }
+
+  function quickCheckTicket(id) {
+    checkTicketById(id);
+  }
+
+  let currentCheckedTicketId = null;
+  let selectedCsatRating = 5;
+
+  function handleProtocolSearch(e) {
+    if (e) e.preventDefault();
+    const inp = document.getElementById("protocol-search-input");
+    if (!inp) return;
+    const raw = inp.value.trim().replace(/^#/, "").replace(/\D/g, "");
+    if (!raw) {
+      const errBox = document.getElementById("check-error");
+      if (errBox) {
+        errBox.textContent = "✕ Digite um número de protocolo válido (ex.: 42).";
+        errBox.style.display = "block";
+      }
+      inp.focus();
+      return;
+    }
+    checkTicketById(Number(raw));
+  }
+
+  function selectCsatStar(rating) {
+    selectedCsatRating = Number(rating) || 5;
+    document.querySelectorAll(".csat-star-btn").forEach(btn => {
+      const r = Number(btn.dataset.rating);
+      const isSel = r === selectedCsatRating;
+      btn.style.borderColor = isSel ? "#e5bc63" : "rgba(255,255,255,0.16)";
+      btn.style.background = isSel ? "rgba(212,168,75,0.28)" : "rgba(10,22,40,0.85)";
+      btn.style.color = isSel ? "#fde68a" : "#fff";
+      btn.style.transform = isSel ? "scale(1.05)" : "scale(1)";
+    });
+  }
+
+  async function submitTicketCsat() {
+    if (!currentCheckedTicketId) return;
+    const btn = document.getElementById("btn-submit-csat");
+    const commentEl = document.getElementById("csat-comment-input");
+    const comment = commentEl ? commentEl.value.trim() : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "⏳ Enviando...";
+    }
+    try {
+      const res = await fetch(`/public/tasks/${encodeURIComponent(currentCheckedTicketId)}/csat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: selectedCsatRating, comment }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Não foi possível registrar a avaliação.");
+      const formView = document.getElementById("csat-form-view");
+      const thanksView = document.getElementById("csat-thanks-view");
+      const starsEl = document.getElementById("csat-thanks-stars");
+      const textEl = document.getElementById("csat-thanks-text");
+      if (formView) formView.style.display = "none";
+      if (thanksView) thanksView.style.display = "block";
+      if (starsEl) starsEl.textContent = `${"⭐".repeat(selectedCsatRating)} (${selectedCsatRating}/5) — Avaliação Registrada!`;
+      if (textEl) textEl.textContent = comment ? `"${comment}" · Obrigado pelo seu retorno!` : "Obrigado! Sua avaliação foi enviada para a equipe de TI.";
+    } catch (err) {
+      alert("✕ " + err.message);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "💛 Enviar Avaliação";
+      }
+    }
+  }
+
+  function renderRecentTickets() {
+    updateRecentBadge();
+    const box   = document.getElementById("recent-tickets-list");
+    const empty = document.getElementById("recent-empty-state");
+    const clearBtn = document.getElementById("btn-clear-recent");
+    const list  = getRecentTickets();
+    if (!list.length) {
+      if (box) box.innerHTML = "";
+      if (empty) empty.style.display = "block";
+      if (clearBtn) clearBtn.style.display = "none";
+      return;
+    }
+    if (empty) empty.style.display = "none";
+    if (clearBtn) clearBtn.style.display = "inline-block";
+    box.innerHTML = list.map(item => {
+      const dt = item.createdAt ? new Date(item.createdAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+      return `
+        <div class="recent-ticket-card" onclick="checkTicketById(${Number(item.id)})">
+          <div style="font-size:0.9rem;color:#fff;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <strong style="font-family:var(--font-mono);color:var(--csl-gold);background:rgba(212,168,75,0.18);padding:0.18rem 0.55rem;border-radius:6px">#${Number(item.id)}</strong>
+            <span>${escHtml(item.title)}</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-cyan);white-space:nowrap">${dt} · 🔍 Ver andamento</span>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("btn-clear-recent")?.addEventListener("click", () => {
+    localStorage.removeItem("csl_recent_tickets");
+    renderRecentTickets();
+  });
+
+  async function loadMeta() {
+    updateRecentBadge();
+    try {
+      const res  = await fetch("/meta");
+      const data = await res.json();
+      const sectors = Array.isArray(data.sectors) && data.sectors.length
+        ? data.sectors
+        : ["Recepção", "Administração", "Financeiro", "Enfermagem", "Farmácia", "RH", "Cozinha / Nutrição", "Manutenção", "Diretoria", "Outros"];
+      const categories = Array.isArray(data.categories) && data.categories.length
+        ? data.categories
+        : ["Rede", "Hardware", "Software", "Impressora", "Acesso / Senha", "Outros"];
+
+      const secSelect = document.getElementById("req-sector");
+      secSelect.innerHTML = '<option value="">Selecione o setor...</option>' +
+        sectors.map(s => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join("");
+
+      const catSelect = document.getElementById("req-category");
+      catSelect.innerHTML = categories.map(c => `<option value="${escHtml(c)}" ${c === "Outros" ? "selected" : ""}>${escHtml(c)}</option>`).join("");
+      renderCategoryCards(categories, "Outros");
+
+      const savedName   = localStorage.getItem("csl_req_name");
+      const savedSector = localStorage.getItem("csl_req_sector");
+      if (savedName) document.getElementById("req-name").value = savedName;
+      if (savedSector && sectors.includes(savedSector)) secSelect.value = savedSector;
+      
+      // Limpa telefone pré-salvo para privacidade entre diferentes colaboradores
+      localStorage.removeItem("csl_req_phone");
+      const phoneElem = document.getElementById("req-phone");
+      if (phoneElem) phoneElem.value = "";
+      
+      if (qSetor) {
+        if (!sectors.includes(qSetor)) {
+          const opt = document.createElement("option");
+          opt.value = qSetor;
+          opt.textContent = qSetor;
+          secSelect.appendChild(opt);
+        }
+        secSelect.value = qSetor;
+      }
+      applyQrEquipmentParams();
+      if (savedName || (savedSector && sectors.includes(savedSector)) || qSetor) {
+        const hint = document.getElementById("saved-user-hint");
+        if (hint) hint.style.display = "inline-block";
+      }
+
+      if (data.announcement) {
+        renderAnnouncement(data.announcement);
+      }
+    } catch (e) {
+      console.error("Erro ao carregar metadados:", e);
+    }
+  }
+
+  function renderAnnouncement(ann) {
+    const box = document.getElementById("general-announcement");
+    if (!box) return;
+    if (!ann || !ann.active) {
+      box.style.display = "none";
+      return;
+    }
+
+    const targetSector = (ann.targetSector || "Todos").trim();
+    const currentSector = (qSetor || localStorage.getItem("csl_req_sector") || "").trim();
+    if (targetSector !== "Todos" && currentSector && targetSector.toLowerCase() !== currentSector.toLowerCase()) {
+      box.style.display = "none";
+      return;
+    }
+
+    const type = ann.type || "warning";
+    box.className = `announcement-banner type-${type}`;
+
+    const iconMap = { info: "ℹ️", warning: "⚠️", danger: "🚨" };
+    const badgeMap = { info: "Informativo TI", warning: "Alerta aos Setores", danger: "Instabilidade Crítica" };
+
+    const iconEl = document.getElementById("announcement-icon");
+    const titleEl = document.getElementById("announcement-title");
+    const badgeEl = document.getElementById("announcement-badge");
+    const msgEl = document.getElementById("announcement-message");
+    const metaEl = document.getElementById("announcement-meta");
+
+    if (iconEl) iconEl.textContent = iconMap[type] || "📢";
+    if (titleEl) titleEl.textContent = ann.title || "Comunicado da TI";
+    if (badgeEl) badgeEl.textContent = badgeMap[type] || "Aviso TI";
+    if (msgEl) msgEl.textContent = ann.message || "";
+    
+    if (metaEl) {
+      let metaTxt = "Publicado pela TI";
+      if (ann.updatedAt) {
+        metaTxt += ` às ${new Date(ann.updatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+        metaTxt += ` em ${new Date(ann.updatedAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}`;
+      }
+      if (targetSector !== "Todos") {
+        metaTxt += ` · 🎯 Direcionado para: ${targetSector}`;
+      }
+      metaEl.textContent = metaTxt;
+    }
+    box.style.display = "block";
+  }
+
+  loadMeta();
+  setInterval(loadMeta, 45000);
+
+  document.getElementById("saved-user-hint")?.addEventListener("click", () => {
+    localStorage.removeItem("csl_req_name");
+    localStorage.removeItem("csl_req_sector");
+    document.getElementById("req-name").value = "";
+    document.getElementById("req-sector").value = "";
+    const hint = document.getElementById("saved-user-hint");
+    if (hint) hint.style.display = "none";
+  });
+
+  const phoneInput = document.getElementById("req-phone");
+  if (phoneInput) {
+    phoneInput.addEventListener("input", e => {
+      let v = e.target.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 10) {
+        e.target.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 6) {
+        e.target.value = `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`;
+      } else if (v.length > 2) {
+        e.target.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        e.target.value = `(${v}`;
+      }
+    });
+  }
+
+  let attachmentDataUrl = null;
+  const reqFileInput    = document.getElementById("req-file");
+  const previewWrap     = document.getElementById("media-preview-wrap");
+  const previewImg      = document.getElementById("media-preview-img");
+  const previewVideo    = document.getElementById("media-preview-video");
+  const mediaFileName   = document.getElementById("media-file-name");
+  const btnRemoveMedia  = document.getElementById("btn-remove-media");
+
+  function clearAttachment() {
+    attachmentDataUrl = null;
+    reqFileInput.value = "";
+    previewWrap.style.display  = "none";
+    previewImg.style.display   = "none";
+    previewVideo.style.display = "none";
+    previewImg.src   = "";
+    previewVideo.src = "";
+  }
+
+  function handleSelectedFile(file) {
+    const errBox = document.getElementById("new-error");
+    errBox.style.display = "none";
+    if (!file) { clearAttachment(); return; }
+
+    const isImg = file.type.startsWith("image/");
+    const isVid = file.type.startsWith("video/");
+    if (!isImg && !isVid) {
+      errBox.textContent = "✕ Selecione apenas uma imagem (JPG, PNG, WEBP) ou vídeo (MP4, WEBM, MOV).";
+      errBox.style.display = "block";
+      clearAttachment();
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      errBox.textContent = "✕ O arquivo é muito grande (máximo permitido: 15MB).";
+      errBox.style.display = "block";
+      clearAttachment();
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      attachmentDataUrl = ev.target.result;
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      mediaFileName.textContent = `📎 ${file.name || "print.png"} (${sizeMb} MB)`;
+      previewWrap.style.display = "block";
+      if (isVid) {
+        previewImg.style.display   = "none";
+        previewVideo.src           = attachmentDataUrl;
+        previewVideo.style.display = "block";
+      } else {
+        previewVideo.style.display = "none";
+        previewImg.src             = attachmentDataUrl;
+        previewImg.style.display   = "block";
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  reqFileInput.addEventListener("change", e => handleSelectedFile(e.target.files[0]));
+  btnRemoveMedia.addEventListener("click", clearAttachment);
+
+  // Permite colar print da tela (Ctrl+V) direto no formulário
+  window.addEventListener("paste", e => {
+    if (panelNew.style.display === "none") return;
+    const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) handleSelectedFile(file);
+        break;
+      }
+    }
+  });
+
+  document.getElementById("public-ticket-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const errBox = document.getElementById("new-error");
+    const okBox  = document.getElementById("new-success");
+    const btn    = document.getElementById("submit-btn");
+    errBox.style.display = "none";
+    okBox.style.display  = "none";
+
+    const requester   = document.getElementById("req-name").value.trim();
+    const sector      = document.getElementById("req-sector").value.trim();
+    const category    = document.getElementById("req-category").value;
+    const title       = document.getElementById("req-title").value.trim();
+    const description = document.getElementById("req-desc").value.trim();
+    const requesterPhone = document.getElementById("req-phone").value.trim();
+
+    let finalDescription = description;
+    if (qEq || qIp) {
+      const eqTag = `[Dispositivo: ${qEq || "Não informado"} | Setor: ${sector} | IP: ${qIp || "N/A"}]`;
+      if (!finalDescription.includes(eqTag)) {
+        finalDescription = finalDescription ? `${eqTag}\n${finalDescription}` : eqTag;
+      }
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = "<span>⏳</span> <span>Enviando chamado para a TI...</span>";
+
+    try {
+      const res = await fetch("/public/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requester,
+          sector,
+          category,
+          title,
+          description: finalDescription,
+          requesterPhone,
+          attachment: attachmentDataUrl || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Não foi possível registrar o chamado.");
+
+      localStorage.setItem("csl_req_name", requester);
+      localStorage.setItem("csl_req_sector", sector);
+      const hint = document.getElementById("saved-user-hint");
+      if (hint) hint.style.display = "inline-block";
+
+      lastCreatedId = data.task.id;
+      saveRecentTicket(data.task);
+
+      document.getElementById("created-protocol").textContent = `#${data.task.id}`;
+      okBox.style.display = "block";
+      document.getElementById("req-title").value = "";
+      document.getElementById("req-desc").value  = "";
+      const phoneInputEl = document.getElementById("req-phone");
+      if (phoneInputEl) phoneInputEl.value = "";
+      clearAttachment();
+      okBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (err) {
+      errBox.textContent = "✕ " + err.message;
+      errBox.style.display = "block";
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = "<span>🚀</span> <span>Enviar Chamado para a TI Agora</span>";
+    }
+  });
+
+  async function checkTicketById(id) {
+    const errBox = document.getElementById("check-error");
+    const resBox = document.getElementById("check-result");
+    errBox.style.display = "none";
+    resBox.style.display = "none";
+    if (!id) return;
+
+    try {
+      const res  = await fetch(`/public/tasks/${encodeURIComponent(id)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        if (res.status === 404) {
+          removeRecentTicket(id);
+        }
+        throw new Error(data.error || "Chamado não encontrado.");
+      }
+
+      document.getElementById("res-title").textContent = `#${data.id} — ${data.title}`;
+      const badge = document.getElementById("res-badge");
+      if (data.done) {
+        badge.className = "status-badge done";
+        badge.textContent = "✔ Resolvido / Concluído";
+      } else {
+        badge.className = "status-badge open";
+        badge.textContent = data.statusNote ? "🔧 Em Andamento na TI" : "⏳ Na Fila de Atendimento";
+      }
+
+      // Linha do tempo visual em 3 passos
+      const tl = document.getElementById("res-timeline");
+      if (tl) {
+        const step2Class = data.done ? "done" : "active";
+        const step3Class = data.done ? "done" : "";
+        tl.innerHTML = `
+          <div class="tl-step done">
+            <span class="tl-dot">✓</span>
+            <span>1. Recebido pela TI</span>
+          </div>
+          <div class="tl-step ${step2Class}">
+            <span class="tl-dot">${data.done ? "✓" : "2"}</span>
+            <span>2. ${data.statusNote ? "Em andamento" : "Na fila da TI"}</span>
+          </div>
+          <div class="tl-step ${step3Class}">
+            <span class="tl-dot">${data.done ? "✓" : "3"}</span>
+            <span>3. Problema Resolvido</span>
+          </div>
+        `;
+      }
+
+      const createdDate   = data.createdAt ? new Date(data.createdAt).toLocaleString("pt-BR") : "—";
+      const completedDate = data.completedAt ? new Date(data.completedAt).toLocaleString("pt-BR") : null;
+
+      document.getElementById("res-meta").innerHTML = `
+        <div>👤 <strong>Solicitante:</strong> ${escHtml(data.requester || "—")} · 🏢 <strong>Setor:</strong> ${escHtml(data.sector || "Geral")}</div>
+        <div>📂 <strong>Tipo:</strong> ${escHtml(data.category)}</div>
+        <div>🕒 <strong>Aberto em:</strong> ${createdDate}</div>
+        ${completedDate ? `<div>✅ <strong>Concluído em:</strong> ${completedDate} por <strong>${escHtml(data.completedBy || "Equipe TI")}</strong></div>` : ""}
+      `;
+
+      const noteBox = document.getElementById("res-note");
+      if (data.statusNote) {
+        noteBox.style.display = "block";
+        noteBox.innerHTML = `<strong style="color:var(--csl-gold-soft)">📌 Atualização / Recado da TI:</strong><br/>${escHtml(data.statusNote)}`;
+      } else {
+        noteBox.style.display = "none";
+      }
+
+      const solBox = document.getElementById("res-solution");
+      if (data.done && data.resolutionText) {
+        solBox.style.display = "block";
+        solBox.innerHTML = `<strong style="color:var(--accent-green)">✔ O que a TI fez para resolver:</strong><br/>${escHtml(data.resolutionText)}`;
+      } else {
+        solBox.style.display = "none";
+      }
+
+      const doneBox = document.getElementById("res-done-msg");
+      if (doneBox) {
+        doneBox.style.display = data.done ? "block" : "none";
+      }
+
+      currentCheckedTicketId = data.id;
+      saveRecentTicket({
+        id: data.id,
+        title: data.title,
+        sector: data.sector,
+        createdAt: data.createdAt,
+      });
+
+      const csatBox = document.getElementById("res-csat-box");
+      if (csatBox) {
+        if (data.done) {
+          csatBox.style.display = "block";
+          const formView = document.getElementById("csat-form-view");
+          const thanksView = document.getElementById("csat-thanks-view");
+          const starsEl = document.getElementById("csat-thanks-stars");
+          const textEl = document.getElementById("csat-thanks-text");
+          if (data.csatRating) {
+            if (formView) formView.style.display = "none";
+            if (thanksView) thanksView.style.display = "block";
+            const r = Number(data.csatRating) || 5;
+            if (starsEl) starsEl.textContent = `${"⭐".repeat(r)} (${r}/5) — Atendimento Avaliado`;
+            if (textEl) textEl.textContent = data.csatComment ? `"${data.csatComment}"` : "Obrigado por avaliar o atendimento da equipe de TI!";
+          } else {
+            if (formView) formView.style.display = "block";
+            if (thanksView) thanksView.style.display = "none";
+            const commentInp = document.getElementById("csat-comment-input");
+            if (commentInp) commentInp.value = "";
+            selectCsatStar(5);
+          }
+        } else {
+          csatBox.style.display = "none";
+        }
+      }
+
+      resBox.style.display = "block";
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+      errBox.textContent = "✕ " + err.message;
+      errBox.style.display = "block";
+    }
+  }
+
+  // Suporte a link direto de protocolo (?protocolo=123 ou ?id=123)
+  const directProtoParam = (urlParams.get("protocolo") || urlParams.get("id") || "").replace(/\D/g, "");
+  if (directProtoParam) {
+    setTimeout(() => {
+      tabCheckBtn?.click();
+      const inp = document.getElementById("protocol-search-input");
+      if (inp) inp.value = `#${directProtoParam}`;
+      checkTicketById(Number(directProtoParam));
+    }, 150);
+  }
+
+  // MODAL PROVISÓRIO DE FERRAMENTAS TÉCNICAS (SETUP TI)
+  window.openSecretToolsModal = function() {
+    const modal = document.getElementById("secret-tools-modal");
+    if (modal) modal.classList.remove("hidden");
+  };
+
+  window.closeSecretToolsModal = function() {
+    const modal = document.getElementById("secret-tools-modal");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  // Atalho de teclado: Ctrl + Shift + D para abrir direto
+  document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === "D" || e.key === "d")) {
+      e.preventDefault();
+      const modal = document.getElementById("secret-tools-modal");
+      if (modal && modal.classList.contains("hidden")) {
+        window.openSecretToolsModal();
+      } else {
+        window.closeSecretToolsModal();
+      }
+    }
+  });
+
+</script>
+</body>
+</html>
